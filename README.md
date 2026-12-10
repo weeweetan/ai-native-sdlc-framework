@@ -54,6 +54,11 @@ AIN-Loop（AI-Native Engineering Loop）是一套厂商无关、可渐进落地�
 planned_paths: "src/**, tests/**, config/feature-flags.json"
 ```
 
+路径模式按 `/` 分段匹配：`*` 和 `?` 只匹配一个目录或文件名段，不能跨目录；需要覆盖
+嵌套目录时使用 `**`，例如 `src/**`。精确路径仍按完整相对路径匹配。这样 `src/*`
+不会意外放行 `src/lib/handler.py`，维护者可以把计划边界写成与审查范围一致的模式。
+计划元数据行末的 `#` 注释会被安全地忽略，模式两侧的引号仍会按模板正常解析。
+
 实现时随时检查工作树；产品代码变更没有 change ID、计划未批准、或路径不在 `planned_paths` 中，命令都会失败：
 
 ```bash

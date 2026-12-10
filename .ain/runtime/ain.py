@@ -20,6 +20,7 @@ import subprocess
 import sys
 import time
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Optional
 
@@ -194,12 +195,27 @@ def normalize_repo_path(value: str) -> str:
 def matches_path_pattern(path: str, pattern: str) -> bool:
     normalized_path = normalize_repo_path(path)
     normalized_pattern = normalize_repo_path(pattern)
-    if fnmatch.fnmatchcase(normalized_path, normalized_pattern):
-        return True
-    if normalized_pattern.endswith("/**"):
-        prefix = normalized_pattern[:-3].rstrip("/")
-        return normalized_path == prefix or normalized_path.startswith(prefix + "/")
-    return False
+    path_parts = tuple(part for part in normalized_path.split("/") if part)
+    pattern_parts = tuple(part for part in normalized_pattern.split("/") if part)
+
+    @lru_cache(maxsize=None)
+    def match(path_index: int, pattern_index: int) -> bool:
+        if pattern_index == len(pattern_parts):
+            return path_index == len(path_parts)
+        pattern_part = pattern_parts[pattern_index]
+        if pattern_part == "**":
+            # `**` consumes zero or more complete path segments. A plain `*`
+            # remains segment-local, so `src/*` cannot reach `src/lib/x.py`.
+            return match(path_index, pattern_index + 1) or (
+                path_index < len(path_parts) and match(path_index + 1, pattern_index)
+            )
+        return (
+            path_index < len(path_parts)
+            and fnmatch.fnmatchcase(path_parts[path_index], pattern_part)
+            and match(path_index + 1, pattern_index + 1)
+        )
+
+    return match(0, 0)
 
 
 def planned_paths(metadata: dict[str, Any]) -> list[str]:
@@ -319,8 +335,26 @@ def audit(target: Path, state: dict[str, Any], event: str, **details: Any) -> No
         handle.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
+def strip_inline_comment(value: str) -> str:
+    quote: Optional[str] = None
+    escaped = False
+    for index, character in enumerate(value):
+        if quote:
+            if escaped:
+                escaped = False
+            elif character == "\\":
+                escaped = True
+            elif character == quote:
+                quote = None
+        elif character in {"'", '"'}:
+            quote = character
+        elif character == "#":
+            return value[:index].rstrip()
+    return value.strip()
+
+
 def scalar(value: str) -> Any:
-    value = value.strip()
+    value = strip_inline_comment(value.strip())
     if not value:
         return ""
     if value in {"[]", "{}"}:
@@ -329,8 +363,6 @@ def scalar(value: str) -> Any:
         return value.lower() == "true"
     if (value.startswith('"') and value.endswith('"')) or (value.startswith("'") and value.endswith("'")):
         return value[1:-1]
-    if "#" in value:
-        value = value.split("#", 1)[0].rstrip()
     return value
 
 
