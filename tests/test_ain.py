@@ -143,6 +143,12 @@ class AinCliTest(unittest.TestCase):
                 ("验证计划", "执行标准库单元测试，并记录命令退出码与原始日志。"),
             ],
         )
+        plan = self.folder() / "plan.md"
+        text = plan.read_text(encoding="utf-8")
+        plan.write_text(text.replace(
+            f"planned_paths: {self.yaml_value(paths)}\n",
+            f"planned_paths: {self.yaml_value(paths)} # inline template comment\n",
+        ), encoding="utf-8")
 
     def write_verification(self, result, commit_sha, evidence_manifest=""):
         self.write_document(
@@ -283,6 +289,28 @@ class AinCliTest(unittest.TestCase):
         outside_scope = self.run_cli("guard", "--change", self.change_id, ok=False)
         self.assertEqual(outside_scope.returncode, 1)
         self.assertIn("未纳入", outside_scope.stdout)
+
+    def test_guard_wildcards_respect_path_segments(self):
+        self.prepare_approved_plan("src/*")
+        base = self.head()
+        (self.target / "src").mkdir()
+        (self.target / "src" / "allowed.py").write_text("value = 1\n", encoding="utf-8")
+        self.run_cli("guard", "--change", self.change_id)
+        self.commit("add single-segment path")
+        self.run_cli("guard", "--change", self.change_id, "--base", base, "--head", self.head())
+
+        nested = self.target / "src" / "nested"
+        nested.mkdir()
+        (nested / "blocked.py").write_text("value = 2\n", encoding="utf-8")
+        blocked = self.run_cli("guard", "--change", self.change_id, ok=False)
+        self.assertEqual(blocked.returncode, 1)
+        self.assertIn("未纳入", blocked.stdout)
+
+        recursive_base = self.head()
+        self.write_plan("src/**")
+        self.commit("allow recursive path")
+        self.approve("plan", "engineer", "Rae")
+        self.run_cli("guard", "--change", self.change_id, "--base", recursive_base, "--head", self.head())
 
     def test_verify_writes_and_detects_tampered_evidence(self):
         self.prepare_approved_plan()
