@@ -8,7 +8,7 @@ policy_versions: []
 risk_level: R2
 ---
 
-# Specification：让 planned_paths 的通配符按路径段匹配，避免范围门禁误放行嵌套文件
+# Specification：让 planned_paths 解析和通配符按路径边界工作，避免范围门禁误放行文件
 
 ## 要解决的问题与成功标准
 
@@ -17,6 +17,7 @@ risk_level: R2
   误放行嵌套目录。
 - `matches_path_pattern("src/nested/file.py", "src/**")` 仍返回 true，保持现有递归
   计划写法兼容。
+- `planned_paths: "src/**" # 注释` 解析为 `src/**`，不把引号或注释纳入模式。
 - `ain guard` 对上述路径给出确定性结果；现有精确路径、根目录文件模式和非产品路径
   过滤行为不改变。
 
@@ -27,12 +28,13 @@ risk_level: R2
 | 单层计划 | 计划写 `src/*`，diff 只改 `src/main.py` | 按路径段匹配 `*` | guard 通过 |
 | 嵌套越界 | 计划写 `src/*`，diff 改 `src/lib/main.py` | 不把 `*` 跨目录扩展 | guard 返回非零并列出越界路径 |
 | 递归计划 | 计划写 `src/**`，diff 改 `src/lib/main.py` | `**` 可跨任意目录层级 | guard 通过 |
+| 模式解析 | 计划含行末注释和引号 | 先剥离引号外的 `#`，再解析引号 | guard 使用干净模式 |
 
 ## 设计与技术边界
 
-- 主要流程、接口/事件、数据和依赖：在 `normalize_repo_path` 后将 pattern 与 path
-  按 `/` 切成段，`*`/`?` 只在当前段调用 `fnmatchcase`，`**` 递归消费零个或多个段。
-  仅使用 Python 标准库。
+- 主要流程、接口/事件、数据和依赖：先在 YAML-like scalar 解析中剥离引号外行内注释，
+  再在 `normalize_repo_path` 后将 pattern 与 path 按 `/` 切成段，`*`/`?` 只在当前段
+  调用 `fnmatchcase`，`**` 递归消费零个或多个段。仅使用 Python 标准库。
 - 失败与降级行为：非法绝对路径或越界路径继续由现有校验拒绝；模式不匹配时 guard
   返回非零，不自动扩大计划范围。
 - 非功能需求：匹配结果确定、无网络调用；常见短路径维持线性复杂度，递归模式不改变
