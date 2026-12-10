@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "change_id": "CHG-20261210-001",
+  "title": "让 planned_paths 的通配符按路径段匹配，避免范围门禁误放行嵌套文件",
+  "owner": "Codex",
+  "source": "customer_feedback",
+  "declared_risk": "R1",
+  "status": "draft",
+  "created_at": "2026-12-10T04:01:16Z",
+  "updated_at": "2026-12-10T04:01:16Z",
+  "approvals": [],
+  "events": [
+    {
+      "at": "2026-12-10T04:01:16Z",
+      "change_id": "CHG-20261210-001",
+      "event": "change_created",
+      "actor": "Codex",
+      "declared_risk": "R1"
+    }
+  ]
+}
