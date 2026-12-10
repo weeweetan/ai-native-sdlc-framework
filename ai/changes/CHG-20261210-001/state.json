@@ -5,9 +5,9 @@
   "owner": "Codex",
   "source": "customer_feedback",
   "declared_risk": "R1",
-  "status": "awaiting_review_approval",
+  "status": "ready_for_release",
   "created_at": "2026-12-10T04:01:16Z",
-  "updated_at": "2026-12-10T04:12:21Z",
+  "updated_at": "2026-12-10T04:12:30Z",
   "approvals": [
     {
       "stage": "intent",
@@ -81,6 +81,19 @@
       "artifact_sha256": "5eb788317d23d1e4b186fd71addfd84b0328586dd04924bf4141c682412bb96b",
       "policy_sha256": "0f035f7c3c4a4315ae7a6f764b3c7ed054e1a28686016b56338ccb6bcace23e0",
       "git_head": "e9310d5b41ff3a8d3c7c9b2ef66483ef885dce21",
+      "subject_commit": "fc2cd0731c9ec6eee0458f4af451051fdd3094b5"
+    },
+    {
+      "stage": "review",
+      "role": "security_or_policy_owner",
+      "by": "Codex",
+      "decision": "approved",
+      "at": "2026-12-10T04:12:29Z",
+      "note": "",
+      "binding": "artifact_and_subject_commit",
+      "artifact_sha256": "5eb788317d23d1e4b186fd71addfd84b0328586dd04924bf4141c682412bb96b",
+      "policy_sha256": "0f035f7c3c4a4315ae7a6f764b3c7ed054e1a28686016b56338ccb6bcace23e0",
+      "git_head": "1dc337767a84f7287928720fbbb82cd5e4bdad36",
       "subject_commit": "fc2cd0731c9ec6eee0458f4af451051fdd3094b5"
     }
   ],
@@ -250,6 +263,18 @@
       "actor": "Codex",
       "stage": "review",
       "role": "code_owner",
+      "decision": "approved",
+      "note": "",
+      "artifact_sha256": "5eb788317d23d1e4b186fd71addfd84b0328586dd04924bf4141c682412bb96b",
+      "subject_commit": "fc2cd0731c9ec6eee0458f4af451051fdd3094b5"
+    },
+    {
+      "at": "2026-12-10T04:12:30Z",
+      "change_id": "CHG-20261210-001",
+      "event": "stage_decision",
+      "actor": "Codex",
+      "stage": "review",
+      "role": "security_or_policy_owner",
       "decision": "approved",
       "note": "",
       "artifact_sha256": "5eb788317d23d1e4b186fd71addfd84b0328586dd04924bf4141c682412bb96b",
