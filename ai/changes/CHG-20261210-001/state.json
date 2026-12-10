@@ -5,22 +5,10 @@
   "owner": "Codex",
   "source": "customer_feedback",
   "declared_risk": "R1",
-  "status": "awaiting_plan_approval",
+  "status": "ready_for_verification",
   "created_at": "2026-12-10T04:01:16Z",
-  "updated_at": "2026-12-10T04:09:04Z",
+  "updated_at": "2026-12-10T04:09:13Z",
   "approvals": [
-    {
-      "stage": "plan",
-      "role": "engineer",
-      "by": "Codex",
-      "decision": "approved",
-      "at": "2026-12-10T04:04:14Z",
-      "note": "",
-      "binding": "artifact",
-      "artifact_sha256": "ac7d85119ff6817393770fb50f4178ec5ca057c8a369b251b6a476c553bfe448",
-      "policy_sha256": "0f035f7c3c4a4315ae7a6f764b3c7ed054e1a28686016b56338ccb6bcace23e0",
-      "git_head": "6fe31e5a41150f60745ad802d969e0e469a43142"
-    },
     {
       "stage": "intent",
       "role": "product_owner",
@@ -56,6 +44,18 @@
       "artifact_sha256": "fb33680ba2144df69c459ec9ae68cb2cfd749b058c80670fa7ea4f04e902cd58",
       "policy_sha256": "0f035f7c3c4a4315ae7a6f764b3c7ed054e1a28686016b56338ccb6bcace23e0",
       "git_head": "9493670ac1c3fad458b936ac359a60dc42d96556"
+    },
+    {
+      "stage": "plan",
+      "role": "engineer",
+      "by": "Codex",
+      "decision": "approved",
+      "at": "2026-12-10T04:09:13Z",
+      "note": "",
+      "binding": "artifact",
+      "artifact_sha256": "586eca951a0539bad0793dd1b4a552e11838f011ec15409d58d280ccba34ceaa",
+      "policy_sha256": "0f035f7c3c4a4315ae7a6f764b3c7ed054e1a28686016b56338ccb6bcace23e0",
+      "git_head": "c2afcb5a54eed65dadcfa506f181d166f7a4bd51"
     }
   ],
   "events": [
@@ -164,6 +164,18 @@
       "decision": "approved",
       "note": "",
       "artifact_sha256": "fb33680ba2144df69c459ec9ae68cb2cfd749b058c80670fa7ea4f04e902cd58",
+      "subject_commit": null
+    },
+    {
+      "at": "2026-12-10T04:09:13Z",
+      "change_id": "CHG-20261210-001",
+      "event": "stage_decision",
+      "actor": "Codex",
+      "stage": "plan",
+      "role": "engineer",
+      "decision": "approved",
+      "note": "",
+      "artifact_sha256": "586eca951a0539bad0793dd1b4a552e11838f011ec15409d58d280ccba34ceaa",
       "subject_commit": null
     }
   ]
