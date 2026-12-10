@@ -5,9 +5,9 @@
   "owner": "Codex",
   "source": "customer_feedback",
   "declared_risk": "R1",
-  "status": "ready_for_plan",
+  "status": "draft_plan",
   "created_at": "2026-12-10T04:01:16Z",
-  "updated_at": "2026-12-10T04:03:19Z",
+  "updated_at": "2026-12-10T04:03:32Z",
   "approvals": [
     {
       "stage": "intent",
@@ -97,6 +97,14 @@
       "note": "",
       "artifact_sha256": "70bb3ac1c565ed73116fd4b33954e3a2afa6f431a33f26550bec5318d8b4c91e",
       "subject_commit": null
+    },
+    {
+      "at": "2026-12-10T04:03:32Z",
+      "change_id": "CHG-20261210-001",
+      "event": "artifact_prepared",
+      "actor": "ain-orchestrator",
+      "stage": "plan",
+      "artifact": "plan.md"
     }
   ]
 }

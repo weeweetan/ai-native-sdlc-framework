@@ -17,3 +17,4 @@
 {"at": "2026-12-10T04:02:12Z", "change_id": "CHG-20261210-001", "event": "artifact_prepared", "actor": "ain-orchestrator", "stage": "spec", "artifact": "spec.md"}
 {"at": "2026-12-10T04:03:05Z", "change_id": "CHG-20261210-001", "event": "stage_decision", "actor": "Codex", "stage": "spec", "role": "product_owner", "decision": "approved", "note": "", "artifact_sha256": "70bb3ac1c565ed73116fd4b33954e3a2afa6f431a33f26550bec5318d8b4c91e", "subject_commit": null}
 {"at": "2026-12-10T04:03:19Z", "change_id": "CHG-20261210-001", "event": "stage_decision", "actor": "Codex", "stage": "spec", "role": "technical_lead", "decision": "approved", "note": "", "artifact_sha256": "70bb3ac1c565ed73116fd4b33954e3a2afa6f431a33f26550bec5318d8b4c91e", "subject_commit": null}
+{"at": "2026-12-10T04:03:32Z", "change_id": "CHG-20261210-001", "event": "artifact_prepared", "actor": "ain-orchestrator", "stage": "plan", "artifact": "plan.md"}
