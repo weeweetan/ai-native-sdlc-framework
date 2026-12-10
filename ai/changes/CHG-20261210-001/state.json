@@ -5,9 +5,9 @@
   "owner": "Codex",
   "source": "customer_feedback",
   "declared_risk": "R1",
-  "status": "ready_for_review",
+  "status": "draft_review",
   "created_at": "2026-12-10T04:01:16Z",
-  "updated_at": "2026-12-10T04:11:39Z",
+  "updated_at": "2026-12-10T04:11:51Z",
   "approvals": [
     {
       "stage": "intent",
@@ -221,6 +221,14 @@
       "note": "",
       "artifact_sha256": "8e7b4d4a68a0f26b2bf61929d5a604cc45f1ca64e2d28aacecd06d62e4360cbf",
       "subject_commit": "fc2cd0731c9ec6eee0458f4af451051fdd3094b5"
+    },
+    {
+      "at": "2026-12-10T04:11:51Z",
+      "change_id": "CHG-20261210-001",
+      "event": "artifact_prepared",
+      "actor": "ain-orchestrator",
+      "stage": "review",
+      "artifact": "review.md"
     }
   ]
 }
