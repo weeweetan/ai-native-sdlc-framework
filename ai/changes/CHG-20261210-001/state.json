@@ -5,9 +5,9 @@
   "owner": "Codex",
   "source": "customer_feedback",
   "declared_risk": "R1",
-  "status": "draft_spec",
+  "status": "awaiting_spec_approval",
   "created_at": "2026-12-10T04:01:16Z",
-  "updated_at": "2026-12-10T04:02:12Z",
+  "updated_at": "2026-12-10T04:03:05Z",
   "approvals": [
     {
       "stage": "intent",
@@ -20,6 +20,18 @@
       "artifact_sha256": "1380ce32c9b2ff05740ca5d5b920af8b47e5875d45121817e148865a5ef308e2",
       "policy_sha256": "0f035f7c3c4a4315ae7a6f764b3c7ed054e1a28686016b56338ccb6bcace23e0",
       "git_head": "b4096ad83d7b9f29f2cdcb51ea61095b7028f2c9"
+    },
+    {
+      "stage": "spec",
+      "role": "product_owner",
+      "by": "Codex",
+      "decision": "approved",
+      "at": "2026-12-10T04:03:05Z",
+      "note": "",
+      "binding": "artifact",
+      "artifact_sha256": "70bb3ac1c565ed73116fd4b33954e3a2afa6f431a33f26550bec5318d8b4c91e",
+      "policy_sha256": "0f035f7c3c4a4315ae7a6f764b3c7ed054e1a28686016b56338ccb6bcace23e0",
+      "git_head": "c7a356cc39d44030ebd873e7a0ec974bc9119018"
     }
   ],
   "events": [
@@ -49,6 +61,18 @@
       "actor": "ain-orchestrator",
       "stage": "spec",
       "artifact": "spec.md"
+    },
+    {
+      "at": "2026-12-10T04:03:05Z",
+      "change_id": "CHG-20261210-001",
+      "event": "stage_decision",
+      "actor": "Codex",
+      "stage": "spec",
+      "role": "product_owner",
+      "decision": "approved",
+      "note": "",
+      "artifact_sha256": "70bb3ac1c565ed73116fd4b33954e3a2afa6f431a33f26550bec5318d8b4c91e",
+      "subject_commit": null
     }
   ]
 }
