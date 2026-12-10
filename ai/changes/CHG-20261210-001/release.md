@@ -1,7 +1,7 @@
 ---
 change_id: CHG-20261210-001
 commit_sha: "fc2cd0731c9ec6eee0458f4af451051fdd3094b5"
-environment: "repository main merge (no production deploy)"
+environment: "repository main merge (no service deploy)"
 decision: approved # pending | approved | released | rejected | rolled_back
 release_identity: "Codex"
 released_at: 2026-12-10T04:12:50Z
